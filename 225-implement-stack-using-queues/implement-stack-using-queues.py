@@ -1,19 +1,22 @@
 class MyStack:
 
     def __init__(self):
-        self.q = deque()
+        self.q1 = []
+        self.q2 = []
 
     def push(self, x: int) -> None:
-        self.q.append(x)
+        self.q2.append(x)
 
-        for i in range(len(self.q) - 1):
-            self.q.append(self.q.popleft())
+        while self.q1:
+            self.q2.append(self.q1.pop(0))
+
+        self.q1, self.q2 = self.q2, self.q1
 
     def pop(self) -> int:
-        return self.q.popleft()
+        return self.q1.pop(0)
 
     def top(self) -> int:
-        return self.q[0]
+        return self.q1[0]
 
     def empty(self) -> bool:
-        return len(self.q) == 0
+        return not self.q1
